@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanatan Setu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Hind:wght@400;500;600&family=Tiro+Devanagari+Sanskrit&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, devotional, welcoming like a mandir courtyard; clear for all ages.
+   IDEA: a temple gateway at sunrise — the app is the setu (bridge) into Sanatan Dharma and its people.
+   PICTURE: layered nagara-style temple against a rising sun over a river, a lit diya in front.
+   COLOUR and TYPE: saffron fields, deep maroon stone, marigold accent; Yatra One titles, Hind body, Tiro Devanagari for shlokas.
+   LAYOUT: maroon top bar, saffron nav, hero picture + next festival, then sections; one column on phones. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1a0a0e);--ink:light-dark(#2a0b12,#fbeee3);--soft:light-dark(#6b4a40,#d9bfb2);
+--saf:light-dark(#c94f06,#ff8a3d);--safbg:light-dark(#e8620c,#b8460a);--mar:light-dark(#5b0f24,#2b0710);
+--gold:light-dark(#f2a900,#ffc53d);--card:light-dark(#fff6ec,#26111a);--line:light-dark(#f0d8c4,#45222d);--ok:light-dark(#1f7a3a,#6fd08c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Hind,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Yatra One",Hind,serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.4vw,38px)}h3{font-size:21px}
+a{color:var(--saf)}p{margin:0 0 .8em}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--mar);color:#fde9d2;padding:10px max(5vw,16px)}
+header .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-family:"Yatra One";font-size:24px;color:#ffc53d;text-decoration:none}.brand small{font-size:16px;color:#fde9d2;margin-left:8px}
+#who{margin-left:auto;font-size:14px;opacity:.9}
+nav{background:var(--safbg);position:sticky;top:0;z-index:5}
+nav .wrap{display:flex;gap:2px;overflow-x:auto;padding:0 max(5vw,16px)}
+nav a{flex:none;color:#fff;text-decoration:none;padding:12px 14px;font-weight:600;font-size:15.5px;border-bottom:3px solid transparent}
+nav a[aria-current=page]{border-color:#ffd25e;background:rgba(0,0,0,.12)}
+nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hero{background:var(--safbg);color:#fff;padding:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:stretch}
+.hero figure{margin:0;min-height:400px;position:relative}.hero figure svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .txt{padding:clamp(24px,4vw,52px) max(4vw,16px);display:flex;flex-direction:column;justify-content:center;gap:14px}
+.hero p{font-size:17.5px;max-width:34em}
+.next{background:rgba(43,7,16,.35);border-radius:14px;padding:16px 18px}
+.next b{font-family:"Yatra One";font-size:26px;display:block;font-weight:400}
+.verse{border-left:3px solid #ffd25e;padding-left:14px}
+.sk{font-family:"Tiro Devanagari Sanskrit",serif;font-size:19px;line-height:1.7}
+.btn{font:600 16px Hind,sans-serif;min-height:44px;padding:10px 18px;border-radius:10px;border:0;background:var(--saf);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--saf);border:2px solid var(--saf)}.btn.sm{min-height:36px;padding:6px 12px;font-size:14px}
+.hero .btn{background:#2b0710}.hero .btn.ghost{background:transparent;color:#fff;border-color:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{color:var(--saf)}.muted{color:var(--soft);font-size:15px}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;background:var(--line);margin:0 6px 6px 0}
+.emb{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--mar);color:var(--gold);font-family:"Tiro Devanagari Sanskrit";font-size:26px;float:right;margin:0 0 8px 10px}
+details summary{cursor:pointer;font-weight:600;color:var(--saf);min-height:32px}
+input,select,textarea{font:16px Hind,sans-serif;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;width:100%}
+label{font-weight:600;font-size:15px;display:block}label>input,label>select,label>textarea{margin-top:4px;font-weight:400}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:14px 0 20px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 18px}
+.tabs button{font:600 15px Hind;min-height:44px;padding:8px 16px;border-radius:99px;border:1.5px solid var(--saf);background:transparent;color:var(--saf);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--saf);color:#fff}
+.fest{display:grid;grid-template-columns:86px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.fest .d{font-family:"Yatra One";color:var(--saf);font-size:30px;line-height:1;text-align:center}.fest .d small{display:block;font:600 13px Hind;color:var(--soft);margin-top:4px;white-space:nowrap}
+.month{font-family:"Yatra One";font-size:22px;margin:26px 0 0;color:var(--saf)}
+.japa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+.fig{position:relative;min-height:320px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.big{font-family:"Yatra One";font-size:clamp(48px,8vw,76px);line-height:1;color:var(--saf)}
+.chat{display:flex;flex-direction:column;gap:12px;max-width:820px}
+.msg{padding:12px 16px;border-radius:14px;white-space:pre-wrap;max-width:92%}
+.msg.u{align-self:flex-end;background:var(--saf);color:#fff}.msg.a{align-self:flex-start;background:var(--card);border:1px solid var(--line)}
+.chips button{font:15px Hind;min-height:40px;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;margin:0 6px 8px 0}
+.post{border-bottom:1px solid var(--line);padding:14px 0}.post .meta{font-size:14px;color:var(--soft)}
+.av{width:40px;height:40px;border-radius:50%;background:var(--mar);color:var(--gold);display:grid;place-items:center;font-weight:600;flex:none}
+.notice{background:var(--card);border:1.5px dashed var(--saf);border-radius:12px;padding:14px 16px;margin:10px 0}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}.form .full{grid-column:1/-1}
+.checks{display:flex;flex-wrap:wrap;gap:8px 16px;font-weight:400}.checks label{font-weight:400;display:flex;gap:6px;align-items:center}.checks input{width:20px;min-height:20px}
+.cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px}
+footer{background:var(--mar);color:#fde9d2;font-size:14px}footer a{color:#ffc53d}
+.flame{transform-origin:200px 384px;animation:fl 1.6s ease-in-out infinite alternate}
+@keyframes fl{from{transform:scale(1,1)}to{transform:scale(.88,1.12) skewX(3deg)}}
+@media(prefers-reduced-motion:reduce){.flame{animation:none}}
+@media(max-width:820px){.hero .wrap,.japa,.cols{grid-template-columns:minmax(0,1fr)}.hero figure{min-height:300px}}
+@media(max-width:600px){.fest{grid-template-columns:64px minmax(0,1fr)}.fest .d{font-size:24px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="#home">Sanatan Setu<small>सनातन सेतु</small></a><span id="who"></span></div></header>
+<nav aria-label="Sections"><div class="wrap">
+<a href="#home">Home</a><a href="#learn">Learn</a><a href="#deities">Devi-Devta</a><a href="#festivals">Festivals</a><a href="#temples">Tirthas</a><a href="#mantras">Mantra &amp; Japa</a><a href="#community">Community</a><a href="#ask">Ask a Question</a>
+</div></nav>
+
+<main>
+<!-- HOME -->
+<section class="view" id="v-home">
+<div class="hero"><div class="wrap">
+<figure aria-label="A temple at sunrise beside a river, with a lit diya">
+<svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset=".6" stop-color="#ff7a1a"/><stop offset="1" stop-color="#d9480f"/></linearGradient>
+<radialGradient id="sun"><stop offset="0" stop-color="#fff6c8"/><stop offset=".55" stop-color="#ffd25e" stop-opacity=".8"/><stop offset="1" stop-color="#ffd25e" stop-opacity="0"/></radialGradient>
+<linearGradient id="stone" x1="0" x2="1"><stop offset="0" stop-color="#8a2236"/><stop offset=".5" stop-color="#5b0f24"/><stop offset="1" stop-color="#3a0716"/></linearGradient>
+<linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a3301b"/><stop offset="1" stop-color="#4a0c1c"/></linearGradient>
+<g id="spire"><path d="M-30 0V-40Q-28-108 0-140Q28-108 30-40V0Z"/><path d="M-20-40H20M-24-70H24M-18-100H18" stroke="#2b0710" stroke-width="2" opacity=".5"/><ellipse cy="-143" rx="13" ry="5"/><path d="M-4-147h8l-2-13h-4z"/></g>
+</defs>
+<rect width="600" height="420" fill="url(#sky)"/>
+<circle cx="300" cy="150" r="170" fill="url(#sun)"/><circle cx="300" cy="150" r="60" fill="#fff1b8"/>
+<path d="M0 300Q110 250 210 285T420 276T600 288V420H0Z" fill="#c2410c" opacity=".55"/>
+<g transform="translate(300 322)" fill="url(#stone)">
+<use href="#spire" transform="translate(-165 0) scale(.62)"/><use href="#spire" transform="translate(165 0) scale(.62)"/>
+<use href="#spire" transform="translate(-98 0) scale(.95)"/><use href="#spire" transform="translate(98 0) scale(.95)"/>
+<rect x="-150" y="-62" width="300" height="62"/>
+<use href="#spire" transform="scale(1.6)"/>
+<path d="M-48 0V-64Q-45-173 0-224" fill="none" stroke="#ffcf70" stroke-width="3" opacity=".7"/>
+<path d="M0-256V-290L34-280L0-270" fill="#ffd25e"/><path d="M0-256V-290" stroke="#2b0710" stroke-width="2"/>
+<path d="M-22 0V-34Q0-58 22-34V0Z" fill="#ffd25e" opacity=".9"/>
+<rect x="-190" y="0" width="380" height="10" fill="#3a0716"/><rect x="-210" y="10" width="420" height="10" fill="#2b0710"/>
+</g>
+<rect y="342" width="600" height="78" fill="url(#water)"/>
+<g stroke="#ffd25e" stroke-width="3" stroke-linecap="round" opacity=".55"><path d="M250 360h100M268 374h64M284 388h32"/></g>
+<g id="garland"></g>
+<ellipse cx="200" cy="392" rx="46" ry="14" fill="#ffd25e" opacity=".25"/><path d="M172 392Q200 414 228 392Z" fill="#7a1b2e"/><path d="M168 390h64" stroke="#ffd25e" stroke-width="3"/>
+<path class="flame" d="M200 360Q210 376 200 388Q190 376 200 360Z" fill="#fff1b8" stroke="#ffb020" stroke-width="2"/>
+</svg>
+</figure>
+<div class="txt">
+<h1>Sanatan Setu — a bridge to Dharma and to each other</h1>
+<p>Learn the deities, scriptures, festivals and tirthas of Hindu Dharma, chant with a japa mala, ask questions, and meet Hindu families across India for satsang, seva and utsav.</p>
+<div class="next" id="nextFest"></div>
+<div class="verse" id="verse"></div>
+<div class="row"><a class="btn" href="#community" role="button" style="text-decoration:none">Join the community</a><a class="btn ghost" href="#learn" role="button" style="text-decoration:none">Start learning</a></div>
+</div>
+</div></div>
+<div class="band"><div class="wrap">
+<h2>Explore</h2>
+<div class="grid" id="explore"></div>
+</div></div>
+</section>
+
+<!-- LEARN -->
+<section class="view band" id="v-learn" hidden><div class="wrap">
+<h2>Learn the foundations</h2>
+<p class="muted">Hindu Dharma, also called Sanatana Dharma (the eternal way), has no single founder or single book. Below are ideas shared across most traditions, with the main scriptures, sampradayas and schools of thought.</p>
+<input id="learnQ" type="search" placeholder="Search concepts, scriptures, traditions…" aria-label="Search the learning pages" style="max-width:520px;margin:6px 0 10px">
+<div class="tabs" id="learnTabs"></div>
+<div class="grid" id="learnGrid"></div>
+</div></section>
+
+<!-- DEITIES -->
+<section class="view band" id="v-deities" hidden><div class="wrap">
+<h2>Devi and Devta</h2>
+<p class="muted">Many Hindus see the many deities as forms of one supreme reality (Brahman). Each tradition places a different form at the centre — Vishnu, Shiva, Devi or others.</p>
+<input id="devQ" type="search" placeholder="Search by name, symbol or festival…" aria-label="Search deities" style="max-width:520px;margin:6px 0 18px">
+<div class="grid" id="devGrid"></div>
+</div></section>
+
+<!-- FESTIVALS -->
+<section class="view band" id="v-festivals" hidden><div class="wrap">
+<h2>Festival calendar</h2>
+<p class="muted">Dates for India, December 2026 – December 2027. Hindu festivals follow the lunar-solar panchang, so some fall a day apart by region and tradition; confirm with your local panchang or mandir.</p>
+<div class="filters"><input id="festQ" type="search" placeholder="Search festivals…" aria-label="Search festivals"><label class="row" style="font-weight:400"><input type="checkbox" id="festPast" style="width:20px;min-height:20px"> Show past dates</label></div>
+<div id="festList"></div>
+</div></section>
+
+<!-- TEMPLES -->
+<section class="view band" id="v-temples" hidden><div class="wrap">
+<h2>Tirthas and temples of India</h2>
+<p class="muted">The Char Dham, the 12 Jyotirlingas, major Shakti Peethas and other great mandirs — filter by state or type to plan a yatra.</p>
+<div class="filters"><input id="tQ" type="search" placeholder="Search temple or city…" aria-label="Search temples"><select id="tType" aria-label="Temple type"></select><select id="tState" aria-label="State"></select></div>
+<p class="muted" id="tCount"></p>
+<div class="grid" id="tGrid"></div>
+</div></section>
+
+<!-- MANTRAS -->
+<section class="view band" id="v-mantras" hidden><div class="wrap">
+<h2>Japa mala</h2>
+<div class="japa card">
+<div class="fig"><svg id="mala" aria-hidden="true"></svg></div>
+<div>
+<label>Mantra<select id="japaM"></select></label>
+<p class="sk" id="japaText" style="margin:12px 0"></p>
+<div class="big" id="japaN">0</div><p class="muted" id="japaInfo"></p>
+<div class="row"><button class="btn" id="japaBtn" style="min-height:64px;font-size:20px;padding:12px 40px">Chant +1</button><button class="btn ghost" id="japaUndo">Undo</button><button class="btn ghost" id="japaReset">Reset</button></div>
+<p class="muted" style="margin-top:10px">Tip: press the space bar to count. Your count is saved in this browser.</p>
+</div></div>
+<h2 style="margin-top:40px">Mantras and shlokas</h2>
+<div class="grid" id="mGrid"></div>
+</div></section>
+
+<!-- COMMUNITY -->
+<section class="view band" id="v-community" hidden><div class="wrap">
+<h2>Hindu community across India</h2>
+<p class="muted">Meet devotees near you, share satsang thoughts and seva needs, and organise bhajans, pujas and yatras together.</p>
+<div id="cNotice"></div>
+<div class="tabs" id="cTabs"><button data-t="members" aria-pressed="true">Members</button><button data-t="board" aria-pressed="false">Satsang board</button><button data-t="events" aria-pressed="false">Events</button><button data-t="profile" aria-pressed="false">My profile</button></div>
+
+<div id="c-members">
+<div class="filters"><input id="mQ" type="search" placeholder="Search city, language, interest…" aria-label="Search members"><select id="mState" aria-label="Filter by state"></select><select id="mSamp" aria-label="Filter by tradition"></select></div>
+<p class="muted" id="mCount"></p><div class="grid" id="memGrid"></div>
+</div>
+
+<div id="c-board" hidden><div class="cols">
+<div><div class="tabs" id="pCats"></div><div id="feed"></div></div>
+<form class="card" id="postForm"><h3>Share with the sangha</h3>
+<label>Type<select id="pCat"></select></label>
+<label style="margin-top:10px">Message<textarea id="pText" rows="5" maxlength="800" required placeholder="A thought from today's path, a question, or a seva request…"></textarea></label>
+<button class="btn" style="margin-top:12px">Post</button><p class="muted" id="pMsg"></p></form>
+</div></div>
+
+<div id="c-events" hidden><div class="cols">
+<div id="evList"></div>
+<form class="card form" id="evForm"><h3 class="full">Host a satsang or event</h3>
+<label class="full">Title<input id="eTitle" required maxlength="100" placeholder="Sunday Sundarkand path"></label>
+<label>Type<select id="eType"></select></label><label>Date<input id="eDate" type="date" required></label>
+<label>Time<input id="eTime" type="time"></label><label>City<input id="eCity" required maxlength="60"></label>
+<label>State<select id="eState"></select></label><label>Venue<input id="eVenue" maxlength="100" placeholder="Mandir, hall or online"></label>
+<label class="full">Details<textarea id="eDesc" rows="3" maxlength="500"></textarea></label>
+<div class="full"><button class="btn">Create event</button> <span class="muted" id="eMsg"></span></div></form>
+</div></div>
+
+<div id="c-profile" hidden>
+<form class="card form" id="profForm" style="max-width:820px"><h3 class="full">Your sangha profile</h3>
+<p class="full muted">Your name comes from your Claude account. Share only what you are comfortable showing to other members.</p>
+<label>City / town<input id="fCity" required maxlength="60"></label><label>State<select id="fState" required></select></label>
+<label>Tradition<select id="fSamp"></select></label><label>Languages<input id="fLang" maxlength="80" placeholder="Hindi, Marathi, Tamil…"></label>
+<label class="full">Seva and interests<div class="checks" id="fSeva"></div></label>
+<label class="full">About you<textarea id="fAbout" rows="3" maxlength="300" placeholder="Your ishta devata, your mandir, what you would like to learn or offer…"></textarea></label>
+<div class="full row"><button class="btn">Save profile</button><button type="button" class="btn ghost" id="fLeave" hidden>Leave community</button><span class="muted" id="fMsg"></span></div></form>
+</div>
+</div></section>
+
+<!-- ASK -->
+<section class="view band" id="v-ask" hidden><div class="wrap">
+<h2>Ask a question about Hindu Dharma</h2>
+<p class="muted">Ask about stories, scriptures, rituals, festivals or philosophy. Answers come from Claude, an AI — for vows, samskaras and puja vidhi, also consult your family's acharya or pandit.</p>
+<div class="chips" id="askChips"></div>
+<div class="chat" id="chat"></div>
+<form id="askForm" class="row" style="max-width:820px;margin-top:14px"><input id="askQ" placeholder="e.g. What does the Gita say about duty?" aria-label="Your question" style="flex:1 1 280px"><button class="btn">Ask</button></form>
+<p class="muted" id="askMsg"></p>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap row" style="justify-content:space-between">
+<span>Sanatan Setu · सर्वे भवन्तु सुखिनः — may all beings be happy.</span>
+<span>Daily panchang: <a href="https://www.drikpanchang.com/">Drik Panchang</a></span>
+</div></footer>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem('setu:'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('setu:'+k,JSON.stringify(v))}catch(e){}}};
+const STATES=["Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chhattisgarh","Goa","Gujarat","Haryana","Himachal Pradesh","Jharkhand","Karnataka","Kerala","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Punjab","Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal","Andaman & Nicobar","Chandigarh","Dadra & Nagar Haveli and Daman & Diu","Delhi","Jammu & Kashmir","Ladakh","Lakshadweep","Puducherry","Outside India"];
+const SAMP=["Vaishnava","Shaiva","Shakta","Smarta","ISKCON / Gaudiya","Swaminarayan","Arya Samaj","Lingayat / Veerashaiva","Sri Vaishnava","Madhva","Other / not specific"];
+const SEVA=["Bhajan & kirtan","Temple seva","Annadaan","Teaching children","Gau seva","Scripture study","Yatra planning","Youth & sports","Health camps","Environment"];
+const opts=(a,all)=>(all?`<option value="">${all}</option>`:'')+a.map(x=>`<option>${esc(x)}</option>`).join('');
+
+/* ---------- content ---------- */
+const LEARN=[
+{c:"Concepts",t:"Dharma",h:"धर्म",d:"Right conduct and duty that upholds the order of life — personal (svadharma), social and cosmic. It is shaped by one's stage of life and situation, and grounded in truth and non-violence."},
+{c:"Concepts",t:"Karma",h:"कर्म",d:"Every action, intention and word has consequences that return to the doer, in this life or later. The Gita teaches acting without attachment to the fruits of action."},
+{c:"Concepts",t:"Samsara and Punarjanma",h:"संसार",d:"The cycle of birth, death and rebirth. The atman takes new bodies as a person changes clothes, until it is freed."},
+{c:"Concepts",t:"Moksha",h:"मोक्ष",d:"Liberation from samsara — realising one's true nature, or eternal union with or service to the Divine, depending on the school."},
+{c:"Concepts",t:"Atman and Brahman",h:"आत्मन् · ब्रह्मन्",d:"Atman is the eternal self within every being; Brahman is the infinite reality behind all things. The Upanishads teach their deep relationship — 'Tat tvam asi', you are That."},
+{c:"Concepts",t:"Four Purusharthas",h:"पुरुषार्थ",d:"The four aims of life: dharma (righteousness), artha (prosperity), kama (fulfilment of desires) and moksha (liberation), kept in balance."},
+{c:"Concepts",t:"Four Ashramas",h:"आश्रम",d:"Stages of life: brahmacharya (student), grihastha (householder), vanaprastha (retiring from worldly duties) and sannyasa (renunciation)."},
+{c:"Concepts",t:"Ahimsa",h:"अहिंसा",d:"Non-violence in thought, word and deed toward all living beings; one of the foundations of Hindu ethics and the reason many Hindus are vegetarian."},
+{c:"Concepts",t:"Sixteen Samskaras",h:"संस्कार",d:"Rites of passage that sanctify life, from naming (namakarana) and first rice (annaprashana) to sacred thread (upanayana), marriage (vivaha) and last rites (antyeshti)."},
+{c:"Paths",t:"Bhakti Yoga",h:"भक्ति योग",d:"The path of loving devotion — kirtan, puja, japa and surrender to the Divine. Central to the saints from Alvars and Nayanars to Mirabai, Tulsidas and Chaitanya."},
+{c:"Paths",t:"Jnana Yoga",h:"ज्ञान योग",d:"The path of knowledge — study (shravana), reflection (manana) and meditation (nididhyasana) to realise the self."},
+{c:"Paths",t:"Karma Yoga",h:"कर्म योग",d:"The path of selfless action — doing one's duty as an offering, without craving its results, as taught in the Bhagavad Gita."},
+{c:"Paths",t:"Raja Yoga",h:"राज योग",d:"The eight-limbed (ashtanga) path of Patanjali's Yoga Sutras: yama, niyama, asana, pranayama, pratyahara, dharana, dhyana and samadhi."},
+{c:"Scriptures",t:"The Vedas",h:"वेद",d:"The oldest scriptures, regarded as shruti (revealed): Rigveda, Samaveda, Yajurveda and Atharvaveda. Each has Samhitas, Brahmanas, Aranyakas and Upanishads."},
+{c:"Scriptures",t:"Upanishads",h:"उपनिषद्",d:"The philosophical conclusion of the Vedas (Vedanta). Over 100 exist; about a dozen principal ones such as Isha, Kena, Katha, Mundaka, Mandukya, Chandogya and Brihadaranyaka."},
+{c:"Scriptures",t:"Bhagavad Gita",h:"भगवद्गीता",d:"700 verses in 18 chapters within the Mahabharata: Sri Krishna's teaching to Arjuna on the battlefield of Kurukshetra about duty, the self, devotion and liberation."},
+{c:"Scriptures",t:"Ramayana",h:"रामायण",d:"Valmiki's epic of Sri Rama, Sita, Lakshmana and Hanuman. Retold in many languages — Tulsidas's Ramcharitmanas in Awadhi, Kamba Ramayanam in Tamil, Krittivasi in Bengali."},
+{c:"Scriptures",t:"Mahabharata",h:"महाभारत",d:"Vyasa's vast epic of the Pandavas and Kauravas, among the longest poems ever composed, containing the Bhagavad Gita and countless teachings on dharma."},
+{c:"Scriptures",t:"Puranas",h:"पुराण",d:"Eighteen major Puranas — such as the Bhagavata, Vishnu, Shiva and Markandeya (with the Devi Mahatmya) — tell of creation, the deities, avatars and sacred places."},
+{c:"Scriptures",t:"Agamas and Tantras",h:"आगम",d:"Texts on temple building, image worship, ritual and meditation for Shaiva, Vaishnava (Pancharatra) and Shakta traditions; they guide how most temples are run."},
+{c:"Scriptures",t:"Yoga Sutras",h:"योगसूत्र",d:"Patanjali's 196 concise sutras that define yoga as stilling the movements of the mind and lay out the eight limbs."},
+{c:"Traditions",t:"Vaishnavism",h:"वैष्णव",d:"Worship of Vishnu and his avatars, especially Rama and Krishna, with Lakshmi. Sampradayas include Sri Vaishnava, Madhva, Gaudiya, Pushtimarg, Warkari and Swaminarayan."},
+{c:"Traditions",t:"Shaivism",h:"शैव",d:"Worship of Shiva as the supreme. Includes Shaiva Siddhanta of Tamil Nadu, Kashmir Shaivism, the Lingayats of Karnataka and the Nath tradition."},
+{c:"Traditions",t:"Shaktism",h:"शाक्त",d:"Worship of the Divine Mother — Durga, Kali, Lalita, Bhuvaneshwari and others — as supreme. Strong in Bengal, Assam, Odisha, Kerala and the Himalayas."},
+{c:"Traditions",t:"Smartism",h:"स्मार्त",d:"Associated with Adi Shankaracharya; worship of five deities (panchayatana) — Vishnu, Shiva, Devi, Ganesha and Surya — often with Skanda as a sixth."},
+{c:"Philosophy",t:"Six Darshanas",h:"षड्दर्शन",d:"The classical schools: Nyaya (logic), Vaisheshika (atoms and categories), Samkhya (spirit and matter), Yoga, Mimamsa (Vedic ritual) and Vedanta."},
+{c:"Philosophy",t:"Advaita Vedanta",h:"अद्वैत",d:"Non-dualism of Adi Shankaracharya: Brahman alone is real, and the atman is not different from Brahman."},
+{c:"Philosophy",t:"Vishishtadvaita",h:"विशिष्टाद्वैत",d:"Qualified non-dualism of Ramanujacharya: souls and the world are real, forming the body of Brahman, Sri Narayana."},
+{c:"Philosophy",t:"Dvaita",h:"द्वैत",d:"Dualism of Madhvacharya: God (Vishnu), souls and matter are eternally distinct; liberation is through bhakti and grace."}
+];
+const DEV=[
+{n:"Ganesha",h:"गणेश",s:"ग",r:"Remover of obstacles, lord of beginnings and wisdom; worshipped first in every puja.",sym:"Elephant head, modak, broken tusk, ankusha and pasha",v:"Mushak (mouse)",f:"Ganesh Chaturthi",m:"Om Gam Ganapataye Namah"},
+{n:"Shiva",h:"शिव",s:"शि",r:"The auspicious one — destroyer of ignorance, great yogi and Nataraja, the cosmic dancer.",sym:"Trishul, damaru, crescent moon, Ganga in his hair, third eye",v:"Nandi (bull)",f:"Maha Shivaratri, Shravan Somvar",m:"Om Namah Shivaya"},
+{n:"Vishnu",h:"विष्णु",s:"वि",r:"Preserver of the universe, who descends as avatars — the Dashavatara — to restore dharma.",sym:"Shankha, chakra, gada and padma",v:"Garuda",f:"Vaikuntha Ekadashi",m:"Om Namo Narayanaya"},
+{n:"Brahma",h:"ब्रह्मा",s:"ब्र",r:"The creator, with four faces that recite the four Vedas; consort of Saraswati.",sym:"Four heads, Vedas, kamandalu, lotus",v:"Hamsa (swan)",f:"Worshipped at Pushkar, Rajasthan",m:"Om Brahmane Namah"},
+{n:"Lakshmi",h:"लक्ष्मी",s:"ल",r:"Goddess of wealth, fortune and well-being; consort of Vishnu.",sym:"Lotus, gold coins, elephants",v:"Owl (Uluka)",f:"Diwali, Varalakshmi Vratam",m:"Om Shreem Mahalakshmyai Namah"},
+{n:"Saraswati",h:"सरस्वती",s:"स",r:"Goddess of knowledge, music, speech and the arts.",sym:"Veena, book, mala, white lotus",v:"Hamsa (swan)",f:"Vasant Panchami",m:"Om Aim Saraswatyai Namah"},
+{n:"Durga",h:"दुर्गा",s:"दु",r:"The invincible Mother who slew Mahishasura; Parvati's warrior form.",sym:"Ten arms bearing weapons of all the gods",v:"Lion or tiger",f:"Navratri, Durga Puja",m:"Om Dum Durgayai Namah"},
+{n:"Kali",h:"काली",s:"का",r:"Fierce Mother of time and transformation, who destroys evil and ego.",sym:"Dark form, garland of heads, sword, extended tongue",v:"—",f:"Kali Puja (Diwali night in Bengal)",m:"Om Krim Kalikayai Namah"},
+{n:"Rama",h:"राम",s:"रा",r:"Seventh avatar of Vishnu, Maryada Purushottam — the ideal of righteousness.",sym:"Bow (Kodanda) and arrows",v:"—",f:"Ram Navami, Dussehra, Diwali",m:"Shri Ram Jai Ram Jai Jai Ram"},
+{n:"Krishna",h:"कृष्ण",s:"कृ",r:"Eighth avatar of Vishnu, teacher of the Gita, beloved of Radha and the gopis.",sym:"Flute, peacock feather, Sudarshana chakra",v:"—",f:"Janmashtami, Holi in Braj",m:"Om Namo Bhagavate Vasudevaya"},
+{n:"Hanuman",h:"हनुमान",s:"ह",r:"Devoted servant of Rama, symbol of strength, courage, humility and brahmacharya.",sym:"Gada, carrying the Sanjeevani mountain",v:"—",f:"Hanuman Jayanti; Tuesdays and Saturdays",m:"Om Hanumate Namah"},
+{n:"Murugan (Kartikeya)",h:"मुरुगन्",s:"मु",r:"Son of Shiva and Parvati, commander of the divine army; especially loved in Tamil Nadu.",sym:"Vel (spear), six faces as Shanmukha",v:"Peacock",f:"Thaipusam, Skanda Sashti",m:"Om Saravana Bhava"},
+{n:"Surya",h:"सूर्य",s:"सू",r:"The Sun god, giver of light and health, honoured daily with arghya.",sym:"Chariot of seven horses, lotuses",v:"Chariot driven by Aruna",f:"Makar Sankranti, Ratha Saptami, Chhath",m:"Om Suryaya Namah"},
+{n:"Parvati",h:"पार्वती",s:"पा",r:"Daughter of the Himalaya, consort of Shiva and mother of Ganesha and Kartikeya; the gentle form of Shakti.",sym:"Lotus, mirror, red sari",v:"Lion",f:"Teej, Gauri Puja",m:"Om Parvatyai Namah"},
+{n:"Jagannath",h:"जगन्नाथ",s:"ज",r:"Lord of the universe, a form of Krishna worshipped at Puri with Balabhadra and Subhadra.",sym:"Large round eyes, wooden murti",v:"—",f:"Rath Yatra",m:"Jai Jagannath"}
+];
+const FEST=[
+["2026-12-01","Kalabhairav Jayanti","Appearance day of Kala Bhairava, Shiva's fierce guardian form."],
+["2026-12-14","Vivah Panchami","Celebrates the divine wedding of Sri Rama and Sita; grand in Ayodhya and Janakpur."],
+["2026-12-20","Gita Jayanti · Vaikuntha Ekadashi","Day the Gita was spoken; the northern gate (Vaikuntha Dwaram) opens at Vishnu temples."],
+["2026-12-23","Dattatreya Jayanti","Birth of Lord Dattatreya, the combined form of Brahma, Vishnu and Shiva."],
+["2027-01-13","Lohri","Punjab's bonfire festival at the end of winter."],
+["2027-01-15","Makar Sankranti · Pongal · Magh Bihu","Sun enters Capricorn; harvest festival across India (some calendars mark 14 January). Kites, til-gud and Ganga snan."],
+["2027-01-23","Thaipusam","Tamil festival of Lord Murugan with kavadi offerings."],
+["2027-02-11","Vasant Panchami","Saraswati Puja and the welcome of spring; children begin learning (vidyarambham)."],
+["2027-02-13","Ratha Saptami","Surya Jayanti, honouring the Sun god."],
+["2027-03-06","Maha Shivaratri","The great night of Shiva — fasting, night-long jagaran and abhishek with bilva leaves."],
+["2027-03-21","Holika Dahan","Bonfire recalling Prahlad's protection and the burning of Holika."],
+["2027-03-22","Holi","Festival of colours, spring and the victory of good over evil."],
+["2027-04-07","Ugadi · Gudi Padwa · Chaitra Navratri begins","Hindu New Year in the Deccan and Maharashtra; nine nights of Devi worship begin."],
+["2027-04-15","Ram Navami","Birth of Sri Rama in Ayodhya."],
+["2027-04-20","Hanuman Jayanti","Birth of Hanuman (observed on other dates in parts of South India)."],
+["2027-05-09","Akshaya Tritiya","Day of unending merit — auspicious for charity, new ventures and buying gold."],
+["2027-06-13","Ganga Dussehra","Descent of Mother Ganga to earth."],
+["2027-07-05","Rath Yatra","Lord Jagannath's chariot procession in Puri."],
+["2027-07-18","Guru Purnima","Honouring Veda Vyasa and one's gurus."],
+["2027-08-06","Nag Panchami","Worship of the serpent deities."],
+["2027-08-17","Raksha Bandhan","Sisters tie rakhi; Shravana Purnima and Narali Purnima."],
+["2027-08-25","Krishna Janmashtami","Birth of Sri Krishna at midnight (some traditions observe 24 August)."],
+["2027-09-04","Ganesh Chaturthi","Ten-day Ganeshotsav begins; grand in Maharashtra, Karnataka and Andhra."],
+["2027-09-12","Onam (Thiruvonam)","Kerala's harvest festival welcoming King Mahabali."],
+["2027-09-14","Anant Chaturdashi · Ganesh Visarjan","Immersion of Ganesha murtis."],
+["2027-09-30","Sharad Navratri begins","Nine nights of Durga — Garba, Dandiya and Golu (some calendars begin 1 October)."],
+["2027-10-09","Vijaya Dashami (Dussehra)","Rama's victory over Ravana and Durga's over Mahishasura."],
+["2027-10-18","Karwa Chauth","Married women fast for their husbands' well-being."],
+["2027-10-27","Dhanteras","First day of Diwali; worship of Dhanvantari and Lakshmi."],
+["2027-10-29","Diwali · Lakshmi Puja","Festival of lights celebrating Rama's return to Ayodhya."],
+["2027-10-31","Bhai Dooj","Sisters pray for their brothers' long life."],
+["2027-11-04","Chhath Puja","Offerings to the setting and rising Sun, especially in Bihar and eastern UP."],
+["2027-12-09","Gita Jayanti","Mokshada Ekadashi; recitation of the Gita, grand at Kurukshetra."]
+];
+const TEMPLES=[
+["Badrinath","Chamoli","Uttarakhand","Char Dham","Vishnu as Badrinarayan, on the Alaknanda; open roughly May–November."],
+["Dwarkadhish","Dwarka","Gujarat","Char Dham","Krishna's kingdom on the western coast."],
+["Jagannath","Puri","Odisha","Char Dham","Home of the Rath Yatra and the Mahaprasad kitchen."],
+["Ramanathaswamy","Rameswaram","Tamil Nadu","Char Dham","Also a Jyotirlinga; famed for its long pillared corridors."],
+["Somnath","Prabhas Patan","Gujarat","Jyotirlinga","First of the twelve Jyotirlingas, on the Arabian Sea."],
+["Mallikarjuna","Srisailam","Andhra Pradesh","Jyotirlinga","Both a Jyotirlinga and a Shakti Peetha."],
+["Mahakaleshwar","Ujjain","Madhya Pradesh","Jyotirlinga","South-facing lingam; famous Bhasma Aarti at dawn."],
+["Omkareshwar","Khandwa","Madhya Pradesh","Jyotirlinga","On an Om-shaped island in the Narmada."],
+["Kedarnath","Rudraprayag","Uttarakhand","Jyotirlinga","Himalayan shrine at about 3,580 m, open in summer months."],
+["Bhimashankar","Pune district","Maharashtra","Jyotirlinga","In the Sahyadri forests, source of the Bhima river."],
+["Kashi Vishwanath","Varanasi","Uttar Pradesh","Jyotirlinga","On the Ganga in the holiest city of Kashi."],
+["Trimbakeshwar","Nashik","Maharashtra","Jyotirlinga","Near the source of the Godavari; three-faced lingam."],
+["Baidyanath","Deoghar","Jharkhand","Jyotirlinga","Destination of the Shravan Kanwar yatra (Parli in Maharashtra is also revered as this Jyotirlinga)."],
+["Nageshwar","Dwarka","Gujarat","Jyotirlinga","Protector from all poisons."],
+["Grishneshwar","Ellora","Maharashtra","Jyotirlinga","The twelfth Jyotirlinga, near the Ellora caves."],
+["Kamakhya","Guwahati","Assam","Shakti Peetha","On Nilachal hill; centre of Shakta worship and the Ambubachi Mela."],
+["Kalighat","Kolkata","West Bengal","Shakti Peetha","Ancient Kali temple that gave Kolkata its name."],
+["Vaishno Devi","Katra","Jammu & Kashmir","Shakti Peetha","Cave shrine of the Mother on Trikuta hill (revered as a Shakti Peetha by many)."],
+["Jwalamukhi","Kangra","Himachal Pradesh","Shakti Peetha","Eternal natural flames worshipped as the Goddess."],
+["Kanaka Durga","Vijayawada","Andhra Pradesh","Shakti Peetha","On Indrakeeladri hill above the Krishna river."],
+["Tirumala Venkateswara","Tirupati","Andhra Pradesh","Vaishnava","Among the most visited temples in the world."],
+["Sri Ranganathaswamy","Srirangam","Tamil Nadu","Vaishnava","First of the 108 Divya Desams; vast temple-town."],
+["Padmanabhaswamy","Thiruvananthapuram","Kerala","Vaishnava","Vishnu reclining on Ananta."],
+["Guruvayur","Thrissur","Kerala","Vaishnava","Beloved Krishna temple of Kerala."],
+["Udupi Sri Krishna","Udupi","Karnataka","Vaishnava","Founded by Madhvacharya; Krishna seen through the Kanakana Kindi window."],
+["Banke Bihari","Vrindavan","Uttar Pradesh","Vaishnava","Heart of Braj bhakti."],
+["Shri Ram Janmabhoomi","Ayodhya","Uttar Pradesh","Vaishnava","Temple at the birthplace of Sri Rama, consecrated in January 2024."],
+["Meenakshi Amman","Madurai","Tamil Nadu","Shaiva & Shakta","Towering gopurams; Meenakshi and Sundareswarar."],
+["Brihadeeswarar","Thanjavur","Tamil Nadu","Shaiva & Shakta","Chola masterpiece, a UNESCO World Heritage site."],
+["Sabarimala Ayyappa","Pathanamthitta","Kerala","Other","Pilgrimage after a 41-day vratham; peak season Nov–Jan."],
+["Siddhivinayak","Mumbai","Maharashtra","Other","Mumbai's beloved Ganesha temple."],
+["Konark Sun Temple","Konark","Odisha","Other","13th-century chariot-shaped temple to Surya; UNESCO site."],
+["Akshardham","New Delhi","Delhi","Other","Swaminarayan mandir and cultural complex."],
+["Pushkar Brahma","Pushkar","Rajasthan","Other","One of the very few temples of Brahma."]
+];
+const MANTRAS=[
+{n:"Om",sk:"ॐ",tr:"Om (Aum)",m:"The primordial sound, symbol of Brahman; begins and ends most prayers.",src:"Mandukya Upanishad"},
+{n:"Gayatri Mantra",sk:"ॐ भूर्भुवः स्वः । तत्सवितुर्वरेण्यं भर्गो देवस्य धीमहि । धियो यो नः प्रचोदयात् ॥",tr:"Om bhur bhuvah svah, tat savitur varenyam, bhargo devasya dhimahi, dhiyo yo nah prachodayat",m:"We meditate on the radiant light of the divine Savitr; may it inspire our minds.",src:"Rigveda 3.62.10"},
+{n:"Mahamrityunjaya Mantra",sk:"ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम् । उर्वारुकमिव बन्धनान्मृत्योर्मुक्षीय माऽमृतात् ॥",tr:"Om tryambakam yajamahe sugandhim pushtivardhanam, urvarukamiva bandhanan mrityor mukshiya maamritat",m:"We worship the three-eyed Lord who nourishes all; as a ripe cucumber falls from its vine, may he free us from death, not from immortality.",src:"Rigveda 7.59.12"},
+{n:"Panchakshari",sk:"ॐ नमः शिवाय",tr:"Om Namah Shivaya",m:"Salutations to Shiva — the five-syllable mantra of Shaiva tradition.",src:"Yajurveda, Sri Rudram"},
+{n:"Hare Krishna Mahamantra",sk:"हरे कृष्ण हरे कृष्ण कृष्ण कृष्ण हरे हरे । हरे राम हरे राम राम राम हरे हरे ॥",tr:"Hare Krishna Hare Krishna Krishna Krishna Hare Hare, Hare Rama Hare Rama Rama Rama Hare Hare",m:"A call to the Divine and his energy; the great mantra of the age of Kali.",src:"Kali-Santarana Upanishad"},
+{n:"Ganesha Shloka",sk:"वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ । निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥",tr:"Vakratunda mahakaya suryakoti samaprabha, nirvighnam kuru me deva sarvakaryeshu sarvada",m:"O Lord of the curved trunk and mighty form, radiant as a million suns, remove the obstacles from all my work, always.",src:"Traditional"},
+{n:"Asato Ma",sk:"ॐ असतो मा सद्गमय । तमसो मा ज्योतिर्गमय । मृत्योर्मा अमृतं गमय ॥",tr:"Om asato ma sadgamaya, tamaso ma jyotirgamaya, mrityor ma amritam gamaya",m:"Lead me from the unreal to the real, from darkness to light, from death to immortality.",src:"Brihadaranyaka Upanishad 1.3.28"},
+{n:"Sarve Bhavantu Sukhinah",sk:"सर्वे भवन्तु सुखिनः सर्वे सन्तु निरामयाः । सर्वे भद्राणि पश्यन्तु मा कश्चिद्दुःखभाग्भवेत् ॥",tr:"Sarve bhavantu sukhinah, sarve santu niramayah, sarve bhadrani pashyantu, ma kashchid duhkha bhag bhavet",m:"May all be happy, may all be free from illness, may all see goodness, may no one suffer.",src:"Shanti mantra"},
+{n:"Shri Ram Jaya Ram",sk:"श्री राम जय राम जय जय राम",tr:"Shri Ram Jaya Ram Jaya Jaya Ram",m:"Victory to Sri Rama — the thirteen-syllable Rama nama.",src:"Traditional (Samarth Ramdas)"}
+];
+const VERSES=[
+["कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ।","You have a right to your actions, never to their fruits.","Bhagavad Gita 2.47"],
+["योगः कर्मसु कौशलम् ।","Yoga is skill in action.","Bhagavad Gita 2.50"],
+["नैनं छिन्दन्ति शस्त्राणि नैनं दहति पावकः ।","Weapons cannot cut the self, nor can fire burn it.","Bhagavad Gita 2.23"],
+["उद्धरेदात्मनात्मानं नात्मानमवसादयेत् ।","Lift yourself by your own self; do not let yourself sink.","Bhagavad Gita 6.5"],
+["सत्यमेव जयते ।","Truth alone triumphs.","Mundaka Upanishad 3.1.6"],
+["वसुधैव कुटुम्बकम् ।","The whole world is one family.","Maha Upanishad 6.72"],
+["एकं सद्विप्रा बहुधा वदन्ति ।","Truth is one; the wise call it by many names.","Rigveda 1.164.46"]
+];
+
+/* ---------- routing ---------- */
+const VIEWS=['home','learn','deities','festivals','temples','mantras','community','ask'];
+function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'home';
+$$('.view').forEach(s=>s.hidden=s.id!=='v-'+v);
+$$('nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+const cur=$('nav a[aria-current]');cur&&cur.scrollIntoView({block:'nearest',inline:'nearest'});
+if(v==='mantras')drawMala();}
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+
+/* ---------- home ---------- */
+const today=new Date();today.setHours(0,0,0,0);
+const fDate=s=>new Date(s+'T00:00:00');
+const fmt=(d,o)=>d.toLocaleDateString('en-IN',o);
+{const nx=FEST.find(f=>fDate(f[0])>=today);
+if(nx){const d=fDate(nx[0]),n=Math.round((d-today)/864e5);
+$('#nextFest').innerHTML=`<span>Next festival · ${n===0?'today':n===1?'tomorrow':'in '+n+' days'}</span><b>${esc(nx[1])}</b><span>${fmt(d,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</span>`}
+else $('#nextFest').innerHTML='<b>See the festival calendar</b>';
+const day=Math.floor(today/864e5),v=VERSES[day%VERSES.length];
+$('#verse').innerHTML=`<div class="sk">${v[0]}</div><div>${v[1]} <small>— ${v[2]}</small></div>`;}
+$('#explore').innerHTML=[["learn","Learn","Dharma, karma, moksha, the scriptures and the great sampradayas."],["deities","Devi-Devta","Fifteen deities: their stories, symbols, vahanas and festivals."],["festivals","Festivals","A full year of utsav and vrat dates with a countdown."],["temples","Tirthas",`${TEMPLES.length} great temples — Char Dham, Jyotirlingas, Shakti Peethas — by state.`],["mantras","Mantra & Japa","Sacred mantras with meaning, and a 108-bead japa counter."],["community","Community","Find Hindu members near you, share on the satsang board, host events."],["ask","Ask a Question","Ask anything about Hindu stories, rituals and philosophy."]].map(x=>`<a class="card" href="#${x[0]}" style="text-decoration:none;color:inherit"><h3>${x[1]}</h3><p class="muted" style="margin:0">${x[2]}</p></a>`).join('');
+
+/* ---------- learn ---------- */
+let lCat='All';
+const lCats=['All',...new Set(LEARN.map(x=>x.c))];
+function renderLearn(){$('#learnTabs').innerHTML=lCats.map(c=>`<button data-c="${c}" aria-pressed="${c===lCat}">${c}</button>`).join('');
+const q=$('#learnQ').value.toLowerCase().trim();
+const r=LEARN.filter(x=>(lCat==='All'||x.c===lCat)&&(!q||(x.t+x.d+x.c).toLowerCase().includes(q)));
+$('#learnGrid').innerHTML=r.length?r.map(x=>`<article class="card"><span class="tag">${x.c}</span><h3>${x.t}</h3><div class="sk" style="font-size:17px">${x.h}</div><p style="margin:6px 0 0">${x.d}</p></article>`).join(''):'<p class="muted" style="grid-column:1/-1">Nothing matches that search.</p>';}
+$('#learnTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){lCat=b.dataset.c;renderLearn()}});
+$('#learnQ').addEventListener('input',renderLearn);renderLearn();
+
+/* ---------- deities ---------- */
+function renderDev(){const q=$('#devQ').value.toLowerCase().trim();
+const r=DEV.filter(d=>!q||Object.values(d).join(' ').toLowerCase().includes(q));
+$('#devGrid').innerHTML=r.map(d=>`<article class="card"><div class="emb">${d.s}</div><h3>${d.n}</h3><div class="sk" style="font-size:17px">${d.h}</div><p style="margin:6px 0 10px">${d.r}</p>
+<details><summary>Symbols, vahana and festivals</summary><p><b>Symbols:</b> ${d.sym}<br><b>Vahana:</b> ${d.v}<br><b>Festivals:</b> ${d.f}<br><b>Mantra:</b> ${d.m}</p>
+<a href="#ask" data-ask="Tell me the main stories of ${d.n} and how devotees worship ${d.n} at home.">Ask about ${d.n} →</a></details></article>`).join('')||'<p class="muted">No deity matches.</p>';}
+$('#devQ').addEventListener('input',renderDev);renderDev();
+
+/* ---------- festivals ---------- */
+function renderFest(){const q=$('#festQ').value.toLowerCase().trim(),past=$('#festPast').checked;let m='',h='';
+FEST.filter(f=>(past||fDate(f[0])>=today)&&(!q||(f[1]+f[2]).toLowerCase().includes(q))).forEach(f=>{const d=fDate(f[0]),mm=fmt(d,{month:'long',year:'numeric'});
+if(mm!==m){m=mm;h+=`<div class="month">${mm}</div>`}
+const n=Math.round((d-today)/864e5);
+h+=`<div class="fest"><div class="d">${d.getDate()}<small>${fmt(d,{weekday:'short'})}</small></div><div><h3 style="margin:0 0 4px">${f[1]}</h3><p style="margin:0">${f[2]}</p>${n>=0&&n<=60?`<span class="tag" style="margin-top:6px">${n===0?'Today':'In '+n+' days'}</span>`:''}</div></div>`});
+$('#festList').innerHTML=h||'<p class="muted">No festivals match.</p>';}
+$('#festQ').addEventListener('input',renderFest);$('#festPast').addEventListener('change',renderFest);renderFest();
+
+/* ---------- temples ---------- */
+$('#tType').innerHTML=opts([...new Set(TEMPLES.map(t=>t[3]))],'All types');
+$('#tState').innerHTML=opts([...new Set(TEMPLES.map(t=>t[2]))].sort(),'All states');
+function renderT(){const q=$('#tQ').value.toLowerCase().trim(),ty=$('#tType').value,st=$('#tState').value;
+const r=TEMPLES.filter(t=>(!ty||t[3]===ty)&&(!st||t[2]===st)&&(!q||t.join(' ').toLowerCase().includes(q)));
+$('#tCount').textContent=r.length+' of '+TEMPLES.length+' tirthas';
+$('#tGrid').innerHTML=r.map(t=>`<article class="card"><span class="tag">${t[3]}</span><h3>${t[0]}</h3><p class="muted" style="margin:0 0 6px">${t[1]}, ${t[2]}</p><p style="margin:0">${t[4]}</p></article>`).join('');}
+['tQ','tType','tState'].forEach(i=>$('#'+i).addEventListener('input',renderT));renderT();
+
+/* ---------- mantras + japa ---------- */
+$('#mGrid').innerHTML=MANTRAS.map((m,i)=>`<article class="card"><h3>${m.n}</h3><p class="sk">${m.sk}</p><p><i>${m.tr}</i></p><p>${m.m}</p><p class="muted">${m.src}</p><div class="row"><button class="btn sm ghost" data-copy="${i}">Copy</button><button class="btn sm" data-japa="${i}">Chant with mala</button></div></article>`).join('');
+$('#japaM').innerHTML=MANTRAS.map((m,i)=>`<option value="${i}">${m.n}</option>`).join('');
+let J=LS.get('japa',{m:0,n:0,total:0,hist:[]});
+function setJapa(){const m=MANTRAS[J.m]||MANTRAS[0];$('#japaM').value=J.m;$('#japaText').textContent=m.sk;
+$('#japaN').textContent=J.n%108;const malas=Math.floor(J.n/108);
+$('#japaInfo').textContent=`of 108 · ${malas} mala${malas===1?'':'s'} complete · ${J.n} chants this session · ${J.total} all-time`;LS.set('japa',J);drawMala();}
+function drawMala(){const s=$('#mala');if(!s||!s.clientWidth)return;const W=s.clientWidth,H=s.clientHeight,cx=W/2,cy=H/2,R=Math.min(W,H)/2-18,c=J.n%108;let b='';
+for(let i=0;i<108;i++){const a=-Math.PI/2+i/108*Math.PI*2,x=cx+R*Math.cos(a),y=cy+R*Math.sin(a);b+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${R/30}" fill="${i<c?'var(--saf)':'var(--line)'}"/>`}
+s.innerHTML=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--line)"/>${b}<circle cx="${cx}" cy="${cy-R}" r="${R/16}" fill="var(--gold)" stroke="var(--mar)" stroke-width="2"/><text x="${cx}" y="${cy+R*.18}" text-anchor="middle" font-family="Tiro Devanagari Sanskrit" font-size="${R*.6}" fill="var(--saf)">ॐ</text>`;}
+const malaRO=new ResizeObserver(drawMala);malaRO.observe($('#mala'));
+const chant=()=>{J.n++;J.total++;setJapa();if(J.n%108===0)$('#japaInfo').textContent='A full mala complete. '+$('#japaInfo').textContent};
+$('#japaBtn').addEventListener('click',chant);
+$('#japaUndo').addEventListener('click',()=>{if(J.n>0){J.n--;J.total--;setJapa()}});
+$('#japaReset').addEventListener('click',()=>{J.n=0;setJapa()});
+$('#japaM').addEventListener('change',e=>{J.m=+e.target.value;J.n=0;setJapa()});
+addEventListener('keydown',e=>{if(e.code==='Space'&&location.hash==='#mantras'&&!/INPUT|TEXTAREA|SELECT|BUTTON/.test(document.activeElement.tagName)){e.preventDefault();chant()}});
+$('#mGrid').addEventListener('click',async e=>{const c=e.target.closest('[data-copy]'),j=e.target.closest('[data-japa]');
+if(c){const m=MANTRAS[c.dataset.copy];try{await navigator.clipboard.writeText(m.sk+'\n'+m.tr);c.textContent='Copied'}catch(_){c.textContent='Copy not allowed'}setTimeout(()=>c.textContent='Copy',1500)}
+if(j){J.m=+j.dataset.japa;J.n=0;setJapa();scrollTo({top:0,behavior:'smooth'})}});
+setJapa();
+
+/* ---------- ask ---------- */
+const SYS=`You are a warm, knowledgeable guide to Hindu Dharma (Sanatana Dharma) inside the app "Sanatan Setu", used by Hindus in India. Answer respectfully and accurately. Where traditions differ (Vaishnava, Shaiva, Shakta, Smarta, regional customs), say so briefly rather than presenting one view as the only one. Name scriptures (with chapter/verse when you are confident) for key claims. Use simple English; add Sanskrit or Hindi terms with meaning. Keep answers under about 250 words unless asked for more. Do not make astrological predictions or promise outcomes from rituals; for vows, samskaras or detailed puja vidhi, suggest also consulting a family pandit or acharya. Be respectful of all faiths and never demean any community.`;
+const chat=[];let asking=false;
+$('#askChips').innerHTML=["What is the meaning of Om?","Explain karma in simple words","How do I do a simple daily puja at home?","Why do we celebrate Diwali?","What is the difference between Advaita and Dvaita?","Story of Prahlad and Narasimha"].map(q=>`<button type="button">${q}</button>`).join('');
+$('#askChips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ask(b.textContent)});
+$('#askForm').addEventListener('submit',e=>{e.preventDefault();const q=$('#askQ').value.trim();if(q){$('#askQ').value='';ask(q)}});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-ask]');if(a)setTimeout(()=>ask(a.dataset.ask),50)});
+function bubble(cls,t){const d=document.createElement('div');d.className='msg '+cls;d.textContent=t;$('#chat').append(d);return d}
+async function ask(q){if(asking)return;const sample=await claude.use('sample');
+if(!sample){$('#askMsg').textContent='Questions are not available in this view. Open the app in Claude while signed in.';return}
+asking=true;$('#askMsg').textContent='';chat.push({role:'user',content:q});bubble('u',q);const a=bubble('a','Thinking…');a.scrollIntoView({block:'nearest'});
+const input=chat.map((m,i)=>i===0?{role:'user',content:SYS+'\n\nQuestion: '+m.content}:m);
+try{const r=await sample(input,{cache:false,onText:({text})=>{a.textContent=text}});a.textContent=r.text;chat.push({role:'assistant',content:r.text})}
+catch(err){chat.pop();a.textContent=err&&err.code==='rate_limited'?'Too many questions just now — please wait a minute and try again.':err&&err.code==='not_granted'?'Questions need your permission to use Claude. Please allow it and try again.':'Sorry, that question could not be answered right now.'}
+asking=false;}
+
+/* ---------- community ---------- */
+const CATS=["Satsang thought","Question","Seva request","Announcement"];
+const ETYPES=["Satsang","Bhajan / Kirtan","Puja / Havan","Katha / Path","Yatra","Seva drive","Festival celebration","Study circle"];
+$('#mState').innerHTML=opts(STATES,'All states');$('#mSamp').innerHTML=opts(SAMP,'All traditions');
+$('#fState').innerHTML=opts(STATES,'Choose state');$('#fSamp').innerHTML=opts(SAMP);$('#eState').innerHTML=opts(STATES);
+$('#pCat').innerHTML=opts(CATS);$('#eType').innerHTML=opts(ETYPES);
+$('#fSeva').innerHTML=SEVA.map((s,i)=>`<label><input type="checkbox" value="${esc(s)}" id="sv${i}">${esc(s)}</label>`).join('');
+let pCat='All';
+$('#cTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#cTabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));['members','board','events','profile'].forEach(t=>$('#c-'+t).hidden=t!==b.dataset.t)});
+const S={members:new Map(),posts:new Map(),events:new Map(),rsvps:new Map(),likes:new Map()};
+let db=null,user=null,uid=null,owner=false,canWrite=null,names={};
+const notice=t=>{$('#cNotice').innerHTML=t?`<div class="notice">${t}</div>`:''};
+const initials=n=>(n||'?').split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+const nm=id=>(names[id]&&names[id].name)||'A devotee';
+const ago=t=>{const s=(Date.now()-t)/1e3;return s<60?'just now':s<3600?Math.floor(s/60)+' min ago':s<86400?Math.floor(s/3600)+' h ago':new Date(t).toLocaleDateString('en-IN',{day:'numeric',month:'short'})};
+const mine=c=>(S[c].get(uid)||{});
+async function save(path,data,msgEl){try{await db.doc(path).set(data);return true}catch(e){if(msgEl)msgEl.textContent=e&&e.code==='invalid_argument'?'You need Contributor access to post — ask the app owner to share it with you as a Contributor.':e&&e.code==='quota_exceeded'?'The community storage is full.':'Could not save — please try again.';return false}}
+async function resolveNames(){if(!user)return;const ids=new Set([...S.members.keys(),...S.posts.keys(),...S.events.keys()]);try{names=await user.profiles([...ids])||{}}catch(e){}}
+async function renderC(){await resolveNames();renderMembers();renderFeed();renderEvents();fillProfile()}
+function renderMembers(){const q=$('#mQ').value.toLowerCase().trim(),st=$('#mState').value,sp=$('#mSamp').value;
+const r=[...S.members].filter(([id,m])=>(!st||m.state===st)&&(!sp||m.samp===sp)&&(!q||[nm(id),m.city,m.lang,m.about,(m.seva||[]).join(' ')].join(' ').toLowerCase().includes(q))).sort((a,b)=>(b[1].joined||0)-(a[1].joined||0));
+$('#mCount').textContent=S.members.size?`${r.length} of ${S.members.size} members`:'';
+$('#memGrid').innerHTML=r.length?r.map(([id,m])=>`<article class="card"><div class="row" style="flex-wrap:nowrap"><div class="av">${esc(initials(nm(id)))}</div><div><h3 style="margin:0;font-size:19px">${esc(nm(id))}${id===uid?' (you)':''}</h3><div class="muted">${esc(m.city)}, ${esc(m.state)}</div></div></div>
+<p style="margin:10px 0 6px">${m.samp?`<span class="tag">${esc(m.samp)}</span>`:''}${m.lang?`<span class="tag">${esc(m.lang)}</span>`:''}</p>${m.about?`<p style="margin:0 0 6px">${esc(m.about)}</p>`:''}${(m.seva||[]).length?`<p class="muted" style="margin:0">Seva: ${esc(m.seva.join(', '))}</p>`:''}
+${owner&&id!==uid?`<button class="btn sm ghost" data-delmem="${esc(id)}" style="margin-top:8px">Remove</button>`:''}</article>`).join(''):`<p class="muted" style="grid-column:1/-1">${S.members.size?'No members match these filters.':'No members yet — be the first to join from “My profile”.'}</p>`;}
+function renderFeed(){$('#pCats').innerHTML=['All',...CATS].map(c=>`<button data-c="${c}" aria-pressed="${c===pCat}">${c}</button>`).join('');
+const likeCount={};S.likes.forEach(l=>(l.keys||[]).forEach(k=>likeCount[k]=(likeCount[k]||0)+1));const my=new Set(mine('likes').keys||[]);
+const all=[];S.posts.forEach((d,a)=>(d.items||[]).forEach(p=>all.push({...p,a,key:a+':'+p.k})));
+const r=all.filter(p=>pCat==='All'||p.cat===pCat).sort((x,y)=>y.t-x.t);
+$('#feed').innerHTML=r.length?r.map(p=>`<div class="post"><div class="row" style="flex-wrap:nowrap"><div class="av">${esc(initials(nm(p.a)))}</div><div><b>${esc(nm(p.a))}</b><div class="meta">${esc(p.cat)} · ${ago(p.t)}</div></div></div>
+<p style="margin:8px 0;white-space:pre-wrap">${esc(p.text)}</p><div class="row"><button class="btn sm ${my.has(p.key)?'':'ghost'}" data-like="${esc(p.key)}">Pranam ${likeCount[p.key]||''}</button>${p.a===uid||owner?`<button class="btn sm ghost" data-delpost="${esc(p.key)}">Delete</button>`:''}</div></div>`).join(''):'<p class="muted">No posts yet. Share the first satsang thought.</p>';}
+function renderEvents(){const cnt={},my=new Set(mine('rsvps').keys||[]);S.rsvps.forEach(r=>(r.keys||[]).forEach(k=>cnt[k]=(cnt[k]||0)+1));
+const all=[];S.events.forEach((d,a)=>(d.items||[]).forEach(e=>all.push({...e,a,key:a+':'+e.k})));
+const r=all.filter(e=>fDate(e.date)>=today).sort((x,y)=>(x.date+(x.time||'')).localeCompare(y.date+(y.time||'')));
+$('#evList').innerHTML=r.length?r.map(e=>{const d=fDate(e.date);return `<div class="fest"><div class="d">${d.getDate()}<small>${fmt(d,{month:'short'})} · ${fmt(d,{weekday:'short'})}</small></div><div><span class="tag">${esc(e.type)}</span><h3 style="margin:0 0 4px">${esc(e.title)}</h3><p class="muted" style="margin:0 0 6px">${e.time?esc(e.time)+' · ':''}${esc(e.venue?e.venue+', ':'')}${esc(e.city)}, ${esc(e.state)} · hosted by ${esc(nm(e.a))}</p>${e.desc?`<p style="margin:0 0 8px;white-space:pre-wrap">${esc(e.desc)}</p>`:''}
+<div class="row"><button class="btn sm ${my.has(e.key)?'':'ghost'}" data-rsvp="${esc(e.key)}">${my.has(e.key)?'Going ✓':'I will attend'}</button><span class="muted">${cnt[e.key]||0} attending</span>${e.a===uid||owner?`<button class="btn sm ghost" data-delev="${esc(e.key)}">Cancel event</button>`:''}</div></div></div>`}).join(''):'<p class="muted">No upcoming events. Host a satsang, bhajan or seva drive.</p>';}
+function fillProfile(){const m=S.members.get(uid);$('#fLeave').hidden=!m;if(!m||$('#profForm').dataset.filled)return;$('#profForm').dataset.filled=1;
+$('#fCity').value=m.city||'';$('#fState').value=m.state||'';$('#fSamp').value=m.samp||SAMP[0];$('#fLang').value=m.lang||'';$('#fAbout').value=m.about||'';
+$$('#fSeva input').forEach(c=>c.checked=(m.seva||[]).includes(c.value));}
+['mQ','mState','mSamp'].forEach(i=>$('#'+i).addEventListener('input',renderMembers));
+$('#pCats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pCat=b.dataset.c;renderFeed()}});
+const need=()=>{if(!db||!uid){notice('Please sign in to Claude to take part in the community.');return false}if(canWrite===false){notice('You can read the community but not post. Ask the app owner to share it with you as a Contributor.');return false}return true};
+$('#profForm').addEventListener('submit',async e=>{e.preventDefault();if(!need())return;const old=S.members.get(uid)||{};
+const ok=await save('members/'+uid,{city:$('#fCity').value.trim(),state:$('#fState').value,samp:$('#fSamp').value,lang:$('#fLang').value.trim(),about:$('#fAbout').value.trim(),seva:$$('#fSeva input:checked').map(c=>c.value),joined:old.joined||Date.now()},$('#fMsg'));
+if(ok)$('#fMsg').textContent=old.joined?'Profile updated.':'Welcome to the sangha! You now appear in Members.';});
+$('#fLeave').addEventListener('click',async()=>{if($('#fLeave').dataset.sure!=='1'){$('#fLeave').dataset.sure='1';$('#fLeave').textContent='Tap again to confirm';return}
+try{await db.doc('members/'+uid).delete();$('#fMsg').textContent='You have left the members list.';$('#profForm').reset();delete $('#profForm').dataset.filled}catch(_){$('#fMsg').textContent='Could not remove — try again.'}$('#fLeave').dataset.sure='';$('#fLeave').textContent='Leave community'});
+$('#postForm').addEventListener('submit',async e=>{e.preventDefault();if(!need())return;const t=$('#pText').value.trim();if(!t)return;
+const items=[{k:Date.now().toString(36),text:t,cat:$('#pCat').value,t:Date.now()},...(mine('posts').items||[])].slice(0,40);
+if(await save('posts/'+uid,{items},$('#pMsg'))){$('#pText').value='';$('#pMsg').textContent='Posted.'}});
+$('#evForm').addEventListener('submit',async e=>{e.preventDefault();if(!need())return;
+const ev={k:Date.now().toString(36),title:$('#eTitle').value.trim(),type:$('#eType').value,date:$('#eDate').value,time:$('#eTime').value,city:$('#eCity').value.trim(),state:$('#eState').value,venue:$('#eVenue').value.trim(),desc:$('#eDesc').value.trim()};
+if(fDate(ev.date)<today){$('#eMsg').textContent='Choose a date from today onward.';return}
+const items=[...(mine('events').items||[]).filter(x=>fDate(x.date)>=today),ev].slice(-30);
+if(await save('events/'+uid,{items},$('#eMsg'))){$('#evForm').reset();$('#eMsg').textContent='Event created.'}});
+const splitKey=k=>{const i=k.lastIndexOf(':');return[k.slice(0,i),k.slice(i+1)]};
+async function toggle(col,key){if(!need())return;const s=new Set(mine(col).keys||[]);s.has(key)?s.delete(key):s.add(key);await save(col+'/'+uid,{keys:[...s].slice(-300)})}
+async function removeItem(col,key){const[a,k]=splitKey(key);const d=S[col].get(a);if(!d)return;await save(col+'/'+a,{items:(d.items||[]).filter(x=>x.k!==k)})}
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-like],[data-rsvp],[data-delpost],[data-delev],[data-delmem]');if(!t||!db)return;
+if(t.dataset.like)toggle('likes',t.dataset.like);else if(t.dataset.rsvp)toggle('rsvps',t.dataset.rsvp);
+else if(t.dataset.delpost)removeItem('posts',t.dataset.delpost);else if(t.dataset.delev)removeItem('events',t.dataset.delev);
+else if(t.dataset.delmem){try{await db.doc('members/'+t.dataset.delmem).delete()}catch(_){}}});
+renderC();
+(async()=>{notice('Connecting to the community…');
+const timer=setTimeout(()=>notice('The community can’t be reached yet. Check your connection; it will load when it can.'),10000);
+user=await claude.use('user');db=await claude.use('db');
+if(!db||!user){clearTimeout(timer);notice('Sign in to Claude to see and join the community. Everything else in the app works without signing in.');return}
+uid=await user.id();owner=(await user.isOwner())??false;canWrite=await user.can('data.write');
+if(uid){const me=await user.me();if(me&&me.name)$('#who').textContent='Namaste, '+me.name.split(' ')[0]}
+let first=true;
+for(const c of ['members','posts','events','rsvps','likes']){db.collection(c).onSnapshot(snap=>{if(first&&!snap.metadata.fromCache){first=false;clearTimeout(timer);notice(canWrite===false?'You can read the community. To post or join, ask the app owner to share it with you as a Contributor.':'')}
+S[c]=new Map(snap.docs.map(d=>[d.id,d.data()]));renderC()},err=>{clearTimeout(timer);notice('The community could not load right now.')})}})();
+
+/* garland */
+{let g='';for(let i=0;i<=30;i++){const x=i*20,y=8+Math.sin(i/30*Math.PI)*34;g+=`<circle cx="${x}" cy="${y.toFixed(1)}" r="7" fill="${i%2?'#f2a900':'#ff7a1a'}" stroke="#c2410c"/>`}$('#garland').innerHTML=g;}
+route();
+}
+</script>
+</body>
+</html>

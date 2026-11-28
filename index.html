@@ -246,6 +246,7 @@ footer{background:var(--mar);color:#fde9d2;font-size:14px}footer a{color:#ffc53d
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const use=n=>typeof claude!=='undefined'&&claude.use?claude.use(n):Promise.resolve(null);
 const LS={get(k,d){try{const v=localStorage.getItem('setu:'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('setu:'+k,JSON.stringify(v))}catch(e){}}};
 const STATES=["Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chhattisgarh","Goa","Gujarat","Haryana","Himachal Pradesh","Jharkhand","Karnataka","Kerala","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Punjab","Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal","Andaman & Nicobar","Chandigarh","Dadra & Nagar Haveli and Daman & Diu","Delhi","Jammu & Kashmir","Ladakh","Lakshadweep","Puducherry","Outside India"];
 const SAMP=["Vaishnava","Shaiva","Shakta","Smarta","ISKCON / Gaudiya","Swaminarayan","Arya Samaj","Lingayat / Veerashaiva","Sri Vaishnava","Madhva","Other / not specific"];
@@ -480,8 +481,8 @@ $('#askChips').addEventListener('click',e=>{const b=e.target.closest('button');i
 $('#askForm').addEventListener('submit',e=>{e.preventDefault();const q=$('#askQ').value.trim();if(q){$('#askQ').value='';ask(q)}});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-ask]');if(a)setTimeout(()=>ask(a.dataset.ask),50)});
 function bubble(cls,t){const d=document.createElement('div');d.className='msg '+cls;d.textContent=t;$('#chat').append(d);return d}
-async function ask(q){if(asking)return;const sample=await claude.use('sample');
-if(!sample){$('#askMsg').textContent='Questions are not available in this view. Open the app in Claude while signed in.';return}
+async function ask(q){if(asking)return;const sample=await use('sample');
+if(!sample){$('#askMsg').textContent='Asking questions works when this app is opened inside Claude while signed in.';return}
 asking=true;$('#askMsg').textContent='';chat.push({role:'user',content:q});bubble('u',q);const a=bubble('a','Thinking…');a.scrollIntoView({block:'nearest'});
 const input=chat.map((m,i)=>i===0?{role:'user',content:SYS+'\n\nQuestion: '+m.content}:m);
 try{const r=await sample(input,{cache:false,onText:({text})=>{a.textContent=text}});a.textContent=r.text;chat.push({role:'assistant',content:r.text})}
@@ -553,8 +554,8 @@ else if(t.dataset.delmem){try{await db.doc('members/'+t.dataset.delmem).delete()
 renderC();
 (async()=>{notice('Connecting to the community…');
 const timer=setTimeout(()=>notice('The community can’t be reached yet. Check your connection; it will load when it can.'),10000);
-user=await claude.use('user');db=await claude.use('db');
-if(!db||!user){clearTimeout(timer);notice('Sign in to Claude to see and join the community. Everything else in the app works without signing in.');return}
+user=await use('user');db=await use('db');
+if(!db||!user){clearTimeout(timer);notice('The community opens when this app is used inside Claude and you are signed in. Everything else here works for everyone.');return}
 uid=await user.id();owner=(await user.isOwner())??false;canWrite=await user.can('data.write');
 if(uid){const me=await user.me();if(me&&me.name)$('#who').textContent='Namaste, '+me.name.split(' ')[0]}
 let first=true;
